@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,12 +164,80 @@ body {
     padding-top: 42px;
 }
 
+/* Interactive combination lock date */
+
 .date {
     font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 1.5px;
     color: var(--muted);
     margin-bottom: 35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lock-dial {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #eae4e9;
+    border: 1px solid #cfc5d6;
+    border-radius: 4px;
+    padding: 3px 5px;
+    box-shadow: inset 0 1px 3px #00000014;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.lock-dial.unlocked {
+    background: #e7e3f7;
+    border-color: #9e8dd4;
+    box-shadow: 0 0 12px #b8a9e866;
+}
+
+.digit-wheel {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+}
+
+.digit-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    width: 18px;
+    height: 12px;
+    font-size: 8px;
+    line-height: 1;
+    color: #8c85a3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.digit-btn:hover {
+    color: #34314e;
+    transform: scale(1.2);
+}
+
+.digit-val {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: #34314e;
+    padding: 1px 2px;
+    min-width: 14px;
+    text-align: center;
+    border-radius: 2px;
+    outline: none;
+}
+
+.digit-val:focus {
+    background: #dcd3ec;
 }
 
 h1 {
@@ -182,16 +249,11 @@ h1 {
     color: #34314e;
 }
 
-.greeting {
-    font-size: 17px;
-    margin-bottom: 25px;
-    color: #625e79;
-}
-
 .message {
     font-size: 16px;
     line-height: 2;
     color: #49465d;
+    word-break: break-word;
 }
 
 .message p {
@@ -236,6 +298,54 @@ h1 {
     font-size: 20px;
 }
 
+/* Unlocked Mail Icon Button */
+
+.mail-fab {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #b8a9e8 0%, #819edb 100%);
+    color: #17182c;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow:
+        0 10px 30px #090a1d99,
+        0 0 20px #b8a9e866;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.92);
+    transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.25s ease;
+}
+
+.mail-fab.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.mail-fab:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 14px 36px #090a1d99,
+        0 0 28px #e9a9bc88;
+}
+
+.mail-fab svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
 /* Entrance */
 
 @keyframes appear {
@@ -251,7 +361,7 @@ h1 {
 
 @media (max-width: 600px) {
     body {
-        padding: 30px 14px;
+        padding: 30px 14px 90px;
     }
 
     .letter {
@@ -281,6 +391,11 @@ h1 {
 
     .star-one { left: 3%; }
     .star-two { right: 4%; }
+
+    .mail-fab {
+        right: 18px;
+        bottom: 18px;
+    }
 }
 </style>
 </head>
@@ -307,15 +422,37 @@ h1 {
     <section class="letter-content">
 
         <div class="date">
-            [ DEC 17 / 0000 ]
+            <span>[ DEC 17 /</span>
+            <span class="lock-dial" id="yearLock" aria-label="Year combination lock">
+                <span class="digit-wheel">
+                    <button type="button" class="digit-btn" data-index="0" data-dir="1" aria-label="Increase first year digit">▲</button>
+                    <span class="digit-val" id="digit-0" tabindex="0">0</span>
+                    <button type="button" class="digit-btn" data-index="0" data-dir="-1" aria-label="Decrease first year digit">▼</button>
+                </span>
+                <span class="digit-wheel">
+                    <button type="button" class="digit-btn" data-index="1" data-dir="1" aria-label="Increase second year digit">▲</button>
+                    <span class="digit-val" id="digit-1" tabindex="0">0</span>
+                    <button type="button" class="digit-btn" data-index="1" data-dir="-1" aria-label="Decrease second year digit">▼</button>
+                </span>
+                <span class="digit-wheel">
+                    <button type="button" class="digit-btn" data-index="2" data-dir="1" aria-label="Increase third year digit">▲</button>
+                    <span class="digit-val" id="digit-2" tabindex="0">0</span>
+                    <button type="button" class="digit-btn" data-index="2" data-dir="-1" aria-label="Decrease third year digit">▼</button>
+                </span>
+                <span class="digit-wheel">
+                    <button type="button" class="digit-btn" data-index="3" data-dir="1" aria-label="Increase fourth year digit">▲</button>
+                    <span class="digit-val" id="digit-3" tabindex="0">0</span>
+                    <button type="button" class="digit-btn" data-index="3" data-dir="-1" aria-label="Decrease fourth year digit">▼</button>
+                </span>
+            </span>
+            <span>]</span>
         </div>
 
         <h1>This was hard enough:|</h1>
 
-
         <div class="message">
             <p>
-               01000011 01101000 01100001 01101110 01100111 01101001 01101110 01100111 00100000 01101111 01100110 00100000 01110100 01101000 01100101 00100000 01110011 01100101 01100001 01110011 01101111 01101110 01110011 00111111 00001010 01010100 01101000 01100101 00100000 01110010 01100101 01100001 01110011 01101111 01101110 00100000 01100110 01101111 01110010 00100000 01100011 01101000 01100001 01101110 01100111 01101001 01101110 01100111 00100000 01110111 01100101 01100001 01110100 01101000 01100101 01110010 00111111 00001010 01000100 01100001 01110100 01100101 00100000 01101111 01100110 00100000 01110100 01101000 01100101 00100000 01111001 01100101 01100001 01110010 00101110 00101110 00101110 01111001 01100101 01110011 00101110 00101110 00101110 01110100 01101000 01100001 01110100 00100000 01101111 01101110 01100101 00101110 00001010 01010100 01101000 01100101 00100000 01101100 01100101 01110100 01110100 01100101 01110010 00100000 01101000 01100001 01110011 00100000 01101001 01110100 00100000 01100011 01101100 01100101 01100001 01110010 01101100 01111001 00100000 01110100 01101000 01100101 01110010 01100101 00101100 00100000 01101101 01100001 01111001 01100010 01100101 00100000 01111001 01101111 01110101 00100000 01110011 01101000 01101111 01110101 01101100 01100100 00100000 01100110 01101001 01111000 00100000 01101001 01110100 00101110
+               01000011 01101000 01100001 01101110 01100111 01101001 01101110 01100111 00100000 01101111 01100110 00100000 01110100 01101000 01100101 00100000 01110011 01100101 01100001 01110011 01101111 01101110 01110011 00111111 00001010 01010100 01101000 01100101 00100000 01110010 01100101 01100001 01110011 01101111 01101110 00100000 01100110 01101111 01110010 00100000 01100011 01101000 01100001 01101110 01100111 01101001 01101110 01100111 00100000 01110111 01100101 01100001 01110100 01101000 01100101 01110010 00111111 00001010 01000100 01100001 01110100 01100101 00100000 01101111 01100110 00100000 01110100 01101000 01100101 00100000 01111001 01100101 01100001 01110010 00101110 00101110 00101110 01111001 01100101 01110011 00101110 00101110 00101110 01110100 01101000 01100001 01110100 00100000 01101111 01101110 01100101 00101110 00001010 01010100 01101000 01100101 00100000 01101100 01100101 01110100 01110100 01100101 01110010 00100000 01101000 01100001 01110011 00100000 01101001 01110100 00100000 01100011 01101100 01100101 01100001 01110010 01101100 01111001 00100000 01110100 01101001 01100101 01110010 01100101 00100000 01101101 01100001 01111001 01100010 01100101 00100000 01111001 01101111 01110101 00100000 01110011 01101000 01101111 01110101 01101100 01100100 00100000 01100110 01101001 01111000 00100000 01101001 01110100 00101110
             </p>
         </div>
 
@@ -333,6 +470,67 @@ h1 {
     </footer>
 
 </main>
+
+<a href="./letter-two.html" id="mailIcon" class="mail-fab" aria-label="Open Letter Two" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </svg>
+    <span>Letter 002</span>
+</a>
+
+<script>
+const TARGET_YEAR = "2026";
+const digits = [0, 0, 0, 0];
+
+const lockEl = document.getElementById("yearLock");
+const mailIcon = document.getElementById("mailIcon");
+
+function updateLockUI() {
+    digits.forEach((val, idx) => {
+        document.getElementById(`digit-${idx}`).textContent = val;
+    });
+
+    const currentYear = digits.join("");
+    const isUnlocked = currentYear === TARGET_YEAR;
+
+    lockEl.classList.toggle("unlocked", isUnlocked);
+    mailIcon.classList.toggle("visible", isUnlocked);
+    mailIcon.setAttribute("tabindex", isUnlocked ? "0" : "-1");
+}
+
+function stepDigit(index, delta) {
+    digits[index] = (digits[index] + delta + 10) % 10;
+    updateLockUI();
+}
+
+document.querySelectorAll(".digit-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const index = Number(btn.dataset.index);
+        const dir = Number(btn.dataset.dir);
+        stepDigit(index, dir);
+    });
+});
+
+document.querySelectorAll(".digit-val").forEach((el, idx) => {
+    el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+            e.preventDefault();
+            stepDigit(idx, 1);
+        } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            stepDigit(idx, -1);
+        } else if (/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+            digits[idx] = Number(e.key);
+            updateLockUI();
+            if (idx < 3) {
+                document.getElementById(`digit-${idx + 1}`).focus();
+            }
+        }
+    });
+});
+</script>
 
 </body>
 </html>
