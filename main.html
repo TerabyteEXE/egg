@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17182c">
+<title>A Little Letter</title>
+
+<style>
+:root {
+    --ink: #292a43;
+    --muted: #77758d;
+    --paper: #f4f0ed;
+    --lavender: #b8a9e8;
+    --blue: #819edb;
+    --pink: #e9a9bc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 15% 15%, #46436c 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #353e69 0%, transparent 40%),
+        #17182c;
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+
+.ambient {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: .7;
+}
+
+.orb-one {
+    width: 180px;
+    height: 180px;
+    top: 8%;
+    right: 8%;
+    background: radial-gradient(circle, #a69ae9 0%, transparent 70%);
+    opacity: .16;
+}
+
+.orb-two {
+    width: 240px;
+    height: 240px;
+    bottom: 4%;
+    left: 3%;
+    background: radial-gradient(circle, #7fa8df 0%, transparent 70%);
+    opacity: .15;
+}
+
+/* Decorative stars */
+
+.star {
+    position: fixed;
+    color: #c8b9ed;
+    opacity: .65;
+    font-size: 22px;
+    pointer-events: none;
+}
+
+.star-one { top: 19%; left: 13%; }
+.star-two { top: 76%; right: 14%; font-size: 15px; }
+.star-three { top: 45%; right: 8%; font-size: 12px; }
+.star-four { bottom: 15%; left: 20%; font-size: 14px; }
+
+/* Main letter */
+
+.letter {
+    position: relative;
+    width: min(100%, 680px);
+    padding: 58px 65px 55px;
+    background:
+        radial-gradient(ellipse at 90% 5%, #e9dff1 0%, transparent 30%),
+        radial-gradient(ellipse at 5% 95%, #eee1e4 0%, transparent 35%),
+        var(--paper);
+    box-shadow:
+        0 25px 90px #090a1d88,
+        0 3px 12px #00000022;
+    border-radius: 3px;
+    animation: appear 1s ease both;
+}
+
+/* Paper texture */
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            #b9adba 4px
+        );
+    mix-blend-mode: multiply;
+}
+
+/* Little decorative corner */
+
+.corner-art {
+    position: absolute;
+    top: 22px;
+    right: 27px;
+    width: 66px;
+    height: 66px;
+    border: 1px solid #b9a9d5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8d83b5;
+    font-size: 27px;
+    transform: rotate(12deg);
+}
+
+.corner-art::after {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border: 1px dashed #b9a9d5;
+    border-radius: 50%;
+}
+
+.letter-top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #d7cedb;
+}
+
+.letter-top span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #88839d;
+    text-transform: uppercase;
+}
+
+.letter-content {
+    position: relative;
+    padding-top: 42px;
+}
+
+.date {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 0 0 30px;
+    letter-spacing: -1.5px;
+    color: #34314e;
+}
+
+.greeting {
+    font-size: 17px;
+    margin-bottom: 25px;
+    color: #625e79;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 2;
+    color: #49465d;
+}
+
+.message p {
+    margin: 0 0 20px;
+}
+
+.signature {
+    margin-top: 45px;
+    font-size: 17px;
+    color: #625c7d;
+    line-height: 1.8;
+}
+
+.signature span {
+    display: block;
+    font-style: italic;
+    color: #393550;
+    font-size: 22px;
+}
+
+/* Bottom decoration */
+
+.letter-footer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #d7cedb;
+    margin-top: 42px;
+    padding-top: 17px;
+}
+
+.letter-footer span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9991a8;
+}
+
+.flower {
+    color: #a18ebf;
+    font-size: 20px;
+}
+
+/* Entrance */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 14px;
+    }
+
+    .letter {
+        padding: 43px 27px 35px;
+    }
+
+    .corner-art {
+        width: 48px;
+        height: 48px;
+        top: 17px;
+        right: 17px;
+        font-size: 20px;
+    }
+
+    .corner-art::after {
+        width: 35px;
+        height: 35px;
+    }
+
+    .letter-content {
+        padding-top: 32px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .star-one { left: 3%; }
+    .star-two { right: 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient orb-one"></div>
+<div class="ambient orb-two"></div>
+
+<div class="star star-one">✧</div>
+<div class="star star-two">✦</div>
+<div class="star star-three">✧</div>
+<div class="star star-four">✳</div>
+
+<main class="letter">
+
+    <div class="corner-art">✳</div>
+
+    <header class="letter-top">
+        <span>Personal correspondence</span>
+        <span>No. 001</span>
+    </header>
+
+    <section class="letter-content">
+
+        <div class="date">
+            [ DATE / OPTIONAL ]
+        </div>
+
+        <h1>[ YOUR LETTER TITLE ]</h1>
+
+        <div class="greeting">
+            [ YOUR GREETING ]
+        </div>
+
+        <div class="message">
+
+            <p>
+                [ WRITE YOUR MESSAGE HERE. ]
+            </p>
+
+            <p>
+                [ YOUR RIDDLE GOES HERE. ]
+            </p>
+
+            <p>
+                [ ADD ANY OTHER CLUES OR HINTS HERE. ]
+            </p>
+
+        </div>
+
+        <div class="signature">
+            [ YOUR SIGN-OFF ]
+            <span>[ YOUR SIGNATURE ]</span>
+        </div>
+
+    </section>
+
+    <footer class="letter-footer">
+        <span>END OF LETTER</span>
+        <span class="flower">✿</span>
+        <span>001 / ?</span>
+    </footer>
+
+</main>
+
+</body>
+</html>
